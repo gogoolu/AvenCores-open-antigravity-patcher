@@ -71,9 +71,8 @@ mov  [rax+0x60], rdx     ; 48 89 50 60
 
 ## 目录内容
 
-- `my_patch.py` —— 自研补丁脚本（核心成果）
-- `AvenCores-open-antigravity-patcher-main/` —— 上游 v1.3.8 源码（参考）
-- `fix2411/`、`karifura240/` —— 社区各版本适配版源码（参考/对照）
-- `src.zip`、`fix2411.zip`、`karifura240.zip` —— 对应源码包存档
+- `my_patch.py` —— 自研补丁脚本（核心，命令行版）
+- `patcher_app.py` —— 交互式菜单程序（即 release 中 exe 的源码）
+- `.github/workflows/release.yml` —— 打 tag 自动构建 exe + 发布 release
 
-> 大体积的二进制副本、测试备份已通过 `.gitignore` 排除，不纳入版本管理。
+仅此三个文件是本项目代码，无任何第三方源码依赖。
