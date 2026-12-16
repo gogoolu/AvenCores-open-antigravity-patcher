@@ -4,7 +4,22 @@
 
 > 用途：绕过 Antigravity 的本地地区锁（Eligibility Check）。仅修改本地文件，不解决服务端账号地区/订阅问题（HTTP 403/400/500）。
 
-## 核心脚本
+## 两种用法
+
+### 方式一：exe（推荐，无需 Python）
+
+从 Releases 下载 `Open_AG_Patcher_Windows_x64.exe`，**双击运行**即可。程序自动探测已安装的 Antigravity，显示菜单：
+
+```
+1  打补丁 (Patch)
+2  还原备份 (Restore)
+3  查看状态
+0  退出
+```
+
+选数字回车即可。exe 由 GitHub Actions 打包（见 `.github/workflows/release.yml`）。
+
+### 方式二：Python 脚本
 
 `my_patch.py` —— 独立实现，支持三个模式：
 
@@ -13,6 +28,8 @@ python my_patch.py <language_server.exe> check     # 只读检查补丁状态
 python my_patch.py <language_server.exe> patch     # 打补丁（自动备份 .agybak）
 python my_patch.py <language_server.exe> restore   # 从备份还原
 ```
+
+`patcher_app.py` 是交互式菜单版的源码（即 exe 的入口）。
 
 逻辑：定位唯一的鉴权 gate 字节序列 → 校验唯一性 → 备份 → 覆写 6 字节 → 回读验证。签名不唯一或不匹配时拒绝写入，安全失败。
 
