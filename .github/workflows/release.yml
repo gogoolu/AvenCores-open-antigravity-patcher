@@ -1,0 +1,46 @@
+name: Package & Release
+
+# 打 v* 标签时：把仓库代码打包成 zip，自动创建 release 并上传
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate patch script syntax
+        run: python -m py_compile my_patch.py && echo "my_patch.py 语法 OK"
+
+      - name: Package source code
+        run: |
+          mkdir -p dist
+          ARCHIVE="antigravity-gate-patcher-${GITHUB_REF_NAME}"
+          # 只打包代码与文档，排除 .git / dist / workflow 自身
+          zip -r "dist/${ARCHIVE}.zip" . \
+            -x '.git/*' -x 'dist/*' -x '.github/*' \
+            -x '*.exe' -x '*.zip' -x '__pycache__/*' -x '.gitignore'
+          echo "打包完成:"
+          ls -lh dist/
+
+      - name: Create release with artifact
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          body: |
+            Antigravity 鉴权 gate 补丁 · 自研适配版
+
+            - `my_patch.py`：独立补丁脚本（check / patch / restore）
+            - 当前适配：Antigravity 2.41.1（disp32 `[rsp+0x88]`）
+            - 源码压缩包由本 Actions 自动生成
+
+            用法见仓库 README.md。
+          files: dist/*.zip
+          generate_release_notes: true

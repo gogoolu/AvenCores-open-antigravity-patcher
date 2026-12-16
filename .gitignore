@@ -1,0 +1,22 @@
+# 只传代码：二进制、压缩包、缓存一律不入库
+*.exe
+*.exe.agybak
+*.agybak
+*.dll
+*.ico
+*.bin
+*.zip
+*.tar.gz
+*.7z
+*.rar
+
+# 提取/测试产物
+ag2312_extract/
+ag2411_extract/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 本地工作区标记
+.workbuddy/

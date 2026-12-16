@@ -1,0 +1,27 @@
+# Build artifacts
+source/build/
+source/dist/
+build/
+dist/
+*.spec
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Release bundle (publish as GitHub Release assets, not in the repo)
+release/*.exe
+release/*.zip
+release/SHA256SUMS.txt
+
+# Local / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Patcher backups of patched binaries
+*.agybak
+*.vscodebak
+*.idebak
+*.clibak
